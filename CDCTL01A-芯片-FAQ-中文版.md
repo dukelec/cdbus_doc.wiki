@@ -3,7 +3,7 @@
 
 - Q: MCU 串口发送数据给 CDCTL01A 就可以使用了？  
 > A: 不可以。CDCTL01A 接 MCU 是 SPI 接口，MCU 为 SPI 主机，而非使用串口。  
-   如果想把现有串口转成 CDBUS 总线，需要使用一个内置 MCU + CDCTL01A 的转换器，MCU 负责把收到的串口数据通过 SPI 写入 CDCTL01A.
+   如果想把现有串口转成 CDBUS 总线，需要使用一个内置 MCU + CDCTL01A 的转换器，转换器内部 MCU 负责把收到的串口数据通过 SPI 写入 CDCTL01A.
 
 - Q: MCU 把 CDBUS 数据直接通过 SPI 写入 CDCTL01A 就可以发送数据包？  
 > A: 不可以。CDCTL01A 有寄存器定义，发送数据前要初始化一些寄存器，而数据需要写入指定寄存器。
